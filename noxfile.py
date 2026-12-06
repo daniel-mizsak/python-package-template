@@ -16,7 +16,8 @@ def test_supported_python_version(session: nox.Session) -> None:
         "uv",
         "sync",
         "--quiet",
+        "--locked",
         f"--python={session.virtualenv.location}",
         env={"UV_PROJECT_ENVIRONMENT": session.virtualenv.location},
     )
-    session.run("pytest")
+    session.run("pytest", *session.posargs)

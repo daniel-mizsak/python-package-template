@@ -6,7 +6,7 @@ Copyright (C) 2026 "Daniel Mizsak" <daniel@mizsak.com>
 
 import pytest
 
-from python_package_template.main import add_five, subtract_three
+from python_package_template import add_five, subtract_three
 
 
 @pytest.mark.parametrize(
@@ -17,7 +17,7 @@ from python_package_template.main import add_five, subtract_three
         pytest.param(-5, 0, id="negative"),
     ],
 )
-def test_add_five__increments_input_by_five(number, expected) -> None:
+def test_add_five__increments_input_by_five(number: int, expected: int) -> None:
     result = add_five(number)
 
     assert result == expected
@@ -31,7 +31,7 @@ def test_add_five__increments_input_by_five(number, expected) -> None:
         pytest.param(-5, -8, id="negative"),
     ],
 )
-def test_subtract_three__decrements_input_by_three(number, expected) -> None:
+def test_subtract_three__decrements_input_by_three(number: int, expected: int) -> None:
     result = subtract_three(number)
 
     assert result == expected

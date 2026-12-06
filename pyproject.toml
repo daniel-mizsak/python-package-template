@@ -15,6 +15,7 @@
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
+    "Typing :: Typed",
   ]
   dependencies = ["numpy>=2.4.4"]
 
@@ -45,10 +46,18 @@
   branch = true
   source = ["tests", "python_package_template"]
 
+[tool.coverage.html]
+  directory = ".artifacts/htmlcov"
+
+[tool.coverage.xml]
+  output = ".artifacts/coverage.xml"
+
 # Pytest
-[tool.pytest.ini_options]
+[tool.pytest]
+  addopts = ["--import-mode=importlib"]
   filterwarnings = ["error"]
   strict = true
+  testpaths = ["tests"]
 
 # Uv
 [tool.uv]
