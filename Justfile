@@ -10,8 +10,6 @@ clean:
         .nox \
         .pytest_cache \
         .ruff_cache \
-        coverage.xml \
-        htmlcov \
         megalinter-reports \
         .venv
     find . -type f -name ".DS_Store" -delete
@@ -43,7 +41,7 @@ test *args:
 
 [group("qa")]
 test-all-python:
-    uv run nox
+    uv run nox --error-on-missing-interpreters
 
 [group("qa")]
 coverage:
@@ -52,8 +50,8 @@ coverage:
     uv run coverage report --include='tests/*' --fail-under=100 --show-missing
 
     uv run coverage report --include='src/python_package_template/*' --show-missing
-    uv run coverage xml --include='src/python_package_template/*' -o .artifacts/coverage.xml
-    uv run coverage html --include='src/python_package_template/*' -d .artifacts/htmlcov
+    uv run coverage xml --include='src/python_package_template/*'
+    uv run coverage html --include='src/python_package_template/*'
 
 [group("qa")]
 check-all: lint type test-all-python coverage

@@ -10,8 +10,6 @@
 .nox/
 .pytest_cache/
 .ruff_cache/
-coverage.xml
-htmlcov/
 megalinter-reports/
 
 # Generated files

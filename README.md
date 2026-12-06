@@ -21,6 +21,14 @@ Python package template configuration.
 
 Documentation is available at the [GitHub Pages of this repository](https://daniel-mizsak.github.io/python-package-template).
 
+## Future improvements
+
+- Validate `pyproject.toml` against its schema.
+- Detect unused, missing and transitive dependencies with [deptry](https://github.com/fpgmaas/deptry).
+- Detect breaking public API changes between releases with [griffe](https://github.com/mkdocstrings/griffe).
+- Add property-based testing with [hypothesis](https://hypothesis.readthedocs.io/).
+- Randomize test order with [pytest-randomly](https://pypi.org/project/pytest-randomly/).
+
 <hr>
 
 <div align="center">
