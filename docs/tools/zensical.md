@@ -11,7 +11,7 @@ The `zensical` related settings are defined in the `zensical.toml` file.
 Build the documentation locally by running:
 
 ```bash
-zensical build --clean
+uv run --locked --group docs zensical build --clean
 ```
 
 Or (preferably) use `just`:
@@ -23,5 +23,5 @@ just build-documentation
 Serve the documentation locally by running:
 
 ```bash
-zensical serve
+uv run --locked --group docs zensical serve --open
 ```

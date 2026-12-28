@@ -9,7 +9,7 @@ Being explicit about types during development can help to avoid bugs. Ty makes s
 Call `ty` by running:
 
 ```bash
-uv run ty check
+uv run --locked ty check
 ```
 
 Or (preferably) use `just`:

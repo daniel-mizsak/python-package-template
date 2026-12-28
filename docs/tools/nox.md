@@ -9,7 +9,7 @@ The `nox` related configurations are defined in the `noxfile.py` file.
 Call `nox` by running:
 
 ```bash
-uv run nox
+uv run --locked nox --error-on-missing-interpreters
 ```
 
 Or (preferably) use `just`:

@@ -12,6 +12,10 @@ In this template I use `renovate` to update:
 - `pep621` dependencies from `pyproject.toml`,
 - `pre-commit` dependencies from `.pre-commit-config.yaml`.
 
-I also prefer grouping updates by manager and waiting at least 7 days before new releases are updated.
+Renovate pins the `dev` and `docs` groups in `[dependency-groups]` to exact versions.
+This rule leaves the version ranges for runtime and build dependencies intact.
+
+I group updates by manager and schedule them monthly with a seven-day waiting period.
+Renovate checks my reusable workflows daily without that delay. For lockfile maintenance, uv enforces the waiting period through `exclude-newer`.
 
 `Renovate` is used as a [GitHub App](https://github.com/apps/renovate){target}. Once it is installed for the repository, it will automatically read the configuration and start opening pull requests.

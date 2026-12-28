@@ -15,8 +15,8 @@ The `ruff` related settings are defined in the `ruff.toml` file.
 Call `ruff` by running:
 
 ```bash
-uv run ruff check
-uv run ruff format --diff
+uv run --locked ruff check
+uv run --locked ruff format --diff
 ```
 
 Or (preferably) use `just`:
