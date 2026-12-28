@@ -5,7 +5,6 @@
     "config:recommended",
     "helpers:pinGitHubActionDigests",
     ":configMigration",
-    ":pinDevDependencies",
     "abandonments:recommended",
   ],
 
@@ -58,6 +57,12 @@
       matchPackageNames: ["daniel-mizsak/workflows"],
       minimumReleaseAge: null,
       schedule: ["* 0-5 * * *"], // Daily before 6am.
+    },
+    // Pin dependencies declared in PEP 735 dependency groups.
+    {
+      matchManagers: ["pep621"],
+      matchDepTypes: ["dependency-groups"],
+      rangeStrategy: "pin",
     },
     // Group pep621 dependencies in a single PR.
     {
