@@ -28,46 +28,50 @@ fresh: clean install
 
 [group("qa")]
 lint:
-    uv run ruff check
-    uv run ruff format --diff
+    uv run --locked ruff check
+    uv run --locked ruff format --diff
 
 [group("qa")]
 type:
-    uv run ty check
+    uv run --locked ty check
+
+[group("qa")]
+deptry:
+    uv run --locked deptry src
 
 [group("qa")]
 test *args:
-    uv run pytest {{ args }}
+    uv run --locked pytest {{ args }}
 
 [group("qa")]
 test-all-python:
-    uv run nox --error-on-missing-interpreters
+    uv run --locked nox --error-on-missing-interpreters
 
 [group("qa")]
 coverage:
-    uv run coverage run --module pytest
+    uv run --locked coverage run --module pytest
 
-    uv run coverage report --include='tests/*' --fail-under=100 --show-missing
+    uv run --locked coverage report --include='tests/*' --fail-under=100 --show-missing
 
-    uv run coverage report --include='src/python_package_template/*' --show-missing
-    uv run coverage xml --include='src/python_package_template/*'
-    uv run coverage html --include='src/python_package_template/*'
+    uv run --locked coverage report --include='src/python_package_template/*' --show-missing
+    uv run --locked coverage xml --include='src/python_package_template/*'
+    uv run --locked coverage html --include='src/python_package_template/*'
 
 [group("qa")]
-check-all: lint type test-all-python coverage
+check-all: lint type deptry test-all-python coverage
 
-[group("qa-extra")]
+[group("qa")]
 megalinter:
     just clean
     trap 'just install' EXIT; npx mega-linter-runner --flavor ci_light --env "MEGALINTER_CONFIG=.github/linters/.megalinter.yml"
 
-[group("qa-extra")]
+[group("qa")]
 prek:
-    uv run prek run --all-files
+    uv run --locked prek run --all-files
 
 [group("build")]
 build-documentation:
-    uv run zensical build --clean
+    uv run --locked --group docs zensical build --clean
 
 [group("build")]
 build-package:
@@ -78,4 +82,4 @@ build-all: build-documentation build-package
 
 [group("serve")]
 serve-documentation:
-    uv run zensical serve --open
+    uv run --locked --group docs zensical serve --open

@@ -26,5 +26,5 @@
 ## Validation
 
 - Before finishing, pass `just check-all` except for documentation-only changes.
-  This runs lint, type checks, and tests on all supported Python versions, with 100% coverage required for test code.
-  Application coverage is reported without a minimum threshold.
+  This runs lint, type checks, and dependency checks, then tests the package on all supported Python versions.
+  Test code must have 100% coverage. Application coverage is reported without a minimum threshold.
