@@ -8,7 +8,8 @@ Below is a list of the tools that I use for almost every project. Navigate to th
 - [Uv](./uv.md) - Package manager, similar to `pip`.
 - [Ruff](./ruff.md) - Code formatter and linter.
 - [Ty](./ty.md) - Static type checker.
-- [Pytest](./pytest.md) - Modern testing framework.
+- [Deptry](./deptry.md) - Python dependency checker.
+- [Pytest and Coverage](./pytest-and-coverage.md) - Testing framework and code coverage measurement.
 - [Nox](./nox.md) - Testing automation framework for multiple Python environments.
 - [Megalinter](./megalinter.md) - Many-in-one linter solution.
 - [Prek](./prek.md) - Git hook manager for pre-commit checks.

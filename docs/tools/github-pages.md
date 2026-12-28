@@ -6,8 +6,8 @@ Once the documentation is built (for example with `zensical` from the previous s
 
 Make sure that for the repository `Settings > Pages > Source` is set to `GitHub Actions`.
 
-My publishing workflow is the following (see it in action in `.github/workflows/cd.yml`):
+CI builds the documentation on pull requests and pushes to `main` so that build errors surface before release.
+The [reusable Python CI workflow](https://github.com/daniel-mizsak/workflows/blob/main/.github/workflows/python-ci.yml){target} uploads the generated site as a GitHub Pages artifact.
 
-- Every time a tag is pushed to the `main` branch, I run the `.github/workflows/ci.yml` workflow.
-- This workflow generates the documentation (using my [reusable python-ci GitHub Workflow](https://github.com/daniel-mizsak/workflows/blob/main/.github/workflows/python-ci.yml){target}) and uploads the generated static files as an artifact.
-- Once this job ran successfully, the `github-pages-publish` job downloads the artifact and deploys it using the `actions/deploy-pages` action.
+When a GitHub release is published, `.github/workflows/cd.yml` runs CI for the release tag.
+Once CI passes, the `github-pages-publish` job deploys that release's artifact using `actions/deploy-pages`.
