@@ -17,7 +17,7 @@ repos:
       - id: check-merge-conflict
       - id: check-toml
       - id: check-yaml
-        args: [--allow-multiple-documents, --unsafe]
+        args: [--allow-multiple-documents]
       - id: detect-private-key
       - id: end-of-file-fixer
       - id: trailing-whitespace
@@ -25,21 +25,12 @@ repos:
       - id: check-docstring-first
       - id: name-tests-test
 
-  # actionlint
-  - repo: https://github.com/rhysd/actionlint
-    rev: 914e7df21a07ef503a81201c76d2b11c789d3fca # frozen: v1.7.12
-    hooks:
-      - id: actionlint
-        # TODO: Remove once actionlint supports $/ references (https://github.com/rhysd/actionlint/issues/711).
-        args:
-          - -ignore
-          - '^reusable workflow call "\$/\.github/workflows/ci\.yml" at "uses" is not following the format'
-
   # zizmor
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
     rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8 # frozen: v1.33.1
     hooks:
       - id: zizmor
+        args: [--persona=auditor]
 
   # yamllint
   - repo: https://github.com/adrienverge/yamllint.git
@@ -50,18 +41,36 @@ repos:
 
   # betterleaks
   - repo: https://github.com/betterleaks/betterleaks
-    rev: 39d5bdcf34db54e944facac5cf6e8b03db5e2b99 # frozen: v1.10.1
+    rev: bc75d2b1c15aa90276023ec7fd4c61ef5853af76 # frozen: v2.0.3
     hooks:
       - id: betterleaks
+        # The default entry only scans staged changes, so it checks nothing in CI.
+        entry: betterleaks fs --redact --no-banner
+        pass_filenames: true
 
   # codespell
   - repo: https://github.com/codespell-project/codespell
     rev: 57b21406f092110c18776e39b0bda50d37c945c8 # frozen: v2.4.3
     hooks:
       - id: codespell
+        args: [--ignore-words=.github/linters/codespell.txt]
 
   - repo: local
     hooks:
+      # arbitre
+      - id: arbitre
+        name: arbitre
+        language: system
+        entry: uv run --locked arbitre
+        args:
+          [
+            --profile=pedantic,
+            --strict-exit,
+            --config-file=.github/linters/.arbitre.yml,
+          ]
+        pass_filenames: false
+        always_run: true
+
       # ruff
       - id: ruff-check
         name: ruff check

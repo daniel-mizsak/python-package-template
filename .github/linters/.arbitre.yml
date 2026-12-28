@@ -1,0 +1,4 @@
+---
+# Follow GitHub's stable runner images as they change.
+rules:
+  mutable-runner-label: "off"

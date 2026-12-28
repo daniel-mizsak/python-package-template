@@ -7,41 +7,43 @@ on:
       - main
   pull_request:
   schedule:
-    - cron: "0 12 * * 6" # Every Saturday at 12:00
+    # Avoid the start of the hour, when scheduled runs are more likely to be delayed or dropped.
+    # https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule
+    - cron: "17 12 * * 6" # Every Saturday at 12:17 UTC
   workflow_call:
     inputs:
       package-version:
+        description: |
+          Override version specified in pyproject.toml.
+          Recommended to be used with GitHub releases.
         required: false
         type: string
 
 permissions: {}
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   prek:
     permissions:
       contents: read
-    uses: daniel-mizsak/workflows/.github/workflows/prek.yml@92245e2677c21a319d87cc22d77a5841efe0e25f # v3.0.2
+    uses: daniel-mizsak/workflows/.github/workflows/prek.yml@cf7ddea1f4183759b6845c8f60e0a60ac9018ad7 # v5.0.0
 
   lint:
     permissions:
       contents: read
-      pull-requests: write
-    uses: daniel-mizsak/workflows/.github/workflows/lint-ci-light.yml@92245e2677c21a319d87cc22d77a5841efe0e25f # v3.0.2
-    with:
-      megalinter-config: "./.github/linters/.megalinter.yml"
+      pull-requests: write # Allow MegaLinter to post pull request comments.
+    uses: daniel-mizsak/workflows/.github/workflows/lint-ci-light.yml@cf7ddea1f4183759b6845c8f60e0a60ac9018ad7 # v5.0.0
 
   ci:
     permissions:
       contents: read
-      id-token: write
-    uses: daniel-mizsak/workflows/.github/workflows/python-ci.yml@92245e2677c21a319d87cc22d77a5841efe0e25f # v3.0.2
+      id-token: write # Authenticate coverage uploads to Codecov with OIDC.
+    uses: daniel-mizsak/workflows/.github/workflows/python-ci.yml@cf7ddea1f4183759b6845c8f60e0a60ac9018ad7 # v5.0.0
     with:
       package-version: ${{ inputs.package-version }}
-      python-version: "3.12"
       coverage: true
       codecov: true
       documentation: true
