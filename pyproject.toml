@@ -29,14 +29,14 @@
     "arbitre==3.1.0",
     "coverage==7.18.0",
     "deptry==0.25.1",
-    "nox==2026.10.20",
+    "nox==2026.12.24",
     "prek==0.6.2",
     "pytest==9.2.0",
     "ruff==0.17.8",
     "shellcheck-py==0.12.0.1",  # Provides ShellCheck for Arbitre.
     "ty==1.5.0",
   ]
-  docs = ["mkdocstrings-python==2.0.12", "zensical==0.1.7"]
+  docs = ["mkdocstrings-python==2.0.12", "zensical==0.1.8"]
 
 # Build System
 [build-system]
